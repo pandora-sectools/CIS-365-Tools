@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "CIS-365-Tools",
+  "name": "CIS 365 Tools",
+  "shell": "pwsh",
+  "init": "init.ps1",
+  "persistent_session": true,
+  "env": {
+    "PSExecutionPolicyPreference": "Bypass"
+  },
+  "catalogues": [
+    "M365-Foundations-7.0/catalogue.json",
+    "M365-Foundations-5.0/catalogue.json",
+    "utils/catalogue.json"
+  ]
+}

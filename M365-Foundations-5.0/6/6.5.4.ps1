@@ -1,0 +1,15 @@
+# 6.5.4 Ensure SMTP AUTH is disabled (Automated)
+# E3 Level 1
+# E5 Level 1
+
+Attend-Cis365ExchangeOnline
+
+$TransportConfig = Get-TransportConfig
+
+Write-Host "TransportConfig.SmtpClientAuthenticationDisabled: $($TransportConfig.SmtpClientAuthenticationDisabled)"
+
+if ($TransportConfig.SmtpClientAuthenticationDisabled -eq $true) {
+    Write-Host "** PASS : SMTP AUTH is disabled. **"
+} else {
+    Write-Host "** FAIL : SMTP AUTH is enabled. **"
+}

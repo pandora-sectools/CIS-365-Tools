@@ -1,0 +1,60 @@
+{
+    "schema_version": 1,
+    "benchmark": "Microsoft 365 Utilities",
+    "version": "1.0",
+    "tests": [
+        {
+            "id": "1",
+            "title": "Install pinned PowerShell modules",
+            "level": null,
+            "assessment": "Utility",
+            "section": "Utilities",
+            "category_path": [
+                "Setup"
+            ],
+            "todo": false,
+            "script": "PSModules/Install.ps1",
+            "executable": true
+        },
+        {
+            "id": "2",
+            "title": "Connect to Microsoft 365 interactively",
+            "level": null,
+            "assessment": "Utility",
+            "section": "Utilities",
+            "category_path": [
+                "Authentication"
+            ],
+            "todo": false,
+            "script": "Connectors/Interactive.ps1",
+            "parallel_safe": false,
+            "executable": true
+        },
+        {
+            "id": "3",
+            "title": "Get tenant licences",
+            "level": null,
+            "assessment": "Utility",
+            "section": "Utilities",
+            "category_path": [
+                "Tenant information"
+            ],
+            "todo": false,
+            "script": "Getters/Get-TenantLicenses.ps1",
+            "executable": true
+        },
+        {
+            "id": "4",
+            "title": "Get Microsoft Fabric tenant settings",
+            "level": null,
+            "assessment": "Utility",
+            "section": "Utilities",
+            "category_path": [
+                "Tenant settings"
+            ],
+            "todo": false,
+            "script": "Getters/Get-CISFabricTenantSettings.ps1",
+            "executable": true
+        }
+    ]
+}

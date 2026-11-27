@@ -1,0 +1,25 @@
+# 6.3.2 Ensure the ability to add personal email accounts and calendars is disabled (Automated)
+# E3 Level 1
+# E5 Level 1
+
+Attend-Cis365ExchangeOnline
+
+$DefaultPolicy = Get-OwaMailboxPolicy |
+    Where-Object { $_.IsDefault -eq $true }
+
+$Audit = [PSCustomObject]@{
+    Policy                          = $DefaultPolicy.Name
+    PersonalAccountsEnabled         = $DefaultPolicy.PersonalAccountsEnabled
+    PersonalAccountCalendarsEnabled = $DefaultPolicy.PersonalAccountCalendarsEnabled
+}
+
+$Audit | Format-List
+
+if (
+    $DefaultPolicy.PersonalAccountsEnabled -eq $false -and
+    $DefaultPolicy.PersonalAccountCalendarsEnabled -eq $false
+) {
+    Write-Host "** PASS : Personal email accounts and calendars are disabled. **"
+} else {
+    Write-Host "** FAIL : Personal email accounts or calendars are enabled. **"
+}

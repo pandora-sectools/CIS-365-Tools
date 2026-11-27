@@ -1,0 +1,21 @@
+
+{
+  "repository": "PSGallery",
+  "modules": {
+    "ExchangeOnlineManagement"                    : "3.9.2",
+    "MicrosoftTeams"                              : "7.7.0",
+    "Microsoft.Online.SharePoint.PowerShell"      : "16.0.27111.12000",
+    "Microsoft365DSC"                             : "1.26.812.1",
+    "PnP.PowerShell"                              : "3.1.0",
+    "Microsoft.Graph.Authentication"              : "2.36.1",
+    "Microsoft.Graph.Applications"                : "2.36.1",
+    "Microsoft.Graph.DeviceManagement"            : "2.36.1",
+    "Microsoft.Graph.Groups"                      : "2.36.1",
+    "Microsoft.Graph.Identity.DirectoryManagement": "2.36.1",
+    "Microsoft.Graph.Identity.Governance"         : "2.36.1",
+    "Microsoft.Graph.Identity.SignIns"            : "2.36.1",
+    "Microsoft.Graph.Reports"                     : "2.36.1",
+    "Microsoft.Graph.Users"                       : "2.36.1",
+    "Microsoft.Graph.DirectoryObjects"            : "2.36.1"
+  }
+}

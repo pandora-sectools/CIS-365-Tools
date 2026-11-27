@@ -1,0 +1,18 @@
+# 7.2.5 Ensure that SharePoint guest users cannot share items they don't own (Automated)
+# E3 Level 2
+# E5 Level 2
+
+Attend-Cis365ExchangeOnline
+
+
+Attend-Cis365SharePoint
+
+
+$SPOTenant = Get-SPOTenant
+Write-Host "SPOTenant.PreventExternalUsersFromResharing: $($SPOTenant.PreventExternalUsersFromResharing)"
+
+if ($SPOTenant.PreventExternalUsersFromResharing -eq $true) {
+    Write-Host "** PASS : SharePoint guest users cannot share items they don't own. **"
+} else {
+    Write-Host "** FAIL : SharePoint guest users can share items they don't own. **"
+}
