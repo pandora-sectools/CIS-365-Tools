@@ -1,4 +1,5 @@
 $script:Cis365DefaultGraphScopes = @(
+    'Application.Read.All'
     'Organization.Read.All'
     'Directory.Read.All'
     'Policy.Read.All'
@@ -6,13 +7,16 @@ $script:Cis365DefaultGraphScopes = @(
     'User.Read.All'
     'Group.Read.All'
     'AuditLog.Read.All'
+    'AccessReview.Read.All'
     'RoleManagement.Read.Directory'
+    'RoleManagementPolicy.Read.Directory'
     'UserAuthenticationMethod.Read.All'
     'OrgSettings-Forms.Read.All'
     'OrgSettings-AppsAndServices.Read.All'
     'DeviceManagementConfiguration.Read.All'
     'DeviceManagementManagedDevices.Read.All'
     'DeviceManagementServiceConfig.Read.All'
+    'RoleAssignmentSchedule.Read.Directory'
     'OnPremDirectorySynchronization.Read.All'
 )
 

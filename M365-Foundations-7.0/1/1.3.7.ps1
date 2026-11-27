@@ -2,7 +2,7 @@
 # E3 Level 2
 # E5 Level 2
 
-Attend-Cis365Graph -Scopes "Application.Read.All"
+Attend-Cis365Graph -Scopes "Directory.Read.All"
 
 $ServicePrincipal = Get-MgServicePrincipal -Filter "appId eq 'c1f33bc0-bdb4-4248-ba9b-096807ddb43e'"
 

@@ -2,7 +2,7 @@
 # E3 Level 1
 # E5 Level 1
 
-Attend-Cis365Graph -Scopes "Policy.Read.AuthenticationMethod"
+Attend-Cis365Graph -Scopes "Policy.Read.All"
 
 $URI = "https://graph.microsoft.com/beta/policies/authenticationMethodsPolicy"
 
