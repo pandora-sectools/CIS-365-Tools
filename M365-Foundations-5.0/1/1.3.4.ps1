@@ -4,28 +4,22 @@
 
 Attend-Cis365Graph -Scopes "OrgSettings-AppsAndServices.Read.All"
 
-$AuditState = "PASS"
 $Uri = "https://graph.microsoft.com/beta/admin/appsAndServices/settings"
-$AppsAndServicesStatus = Invoke-MgGraphRequest -Uri $Uri
+$AppsAndServicesStatus = Invoke-MgGraphRequest -Uri $Uri -ErrorAction Stop
 
-Write-Host "isOfficeStoreEnabled: $($AppsAndServicesStatus.isOfficeStoreEnabled)"
-if ($AppsAndServicesStatus.isOfficeStoreEnabled -eq $null) {
-    Write-Host "** ERROR : Unable to retrieve User owned apps and services settings. **"
+$OfficeStoreEnabled = $AppsAndServicesStatus.isOfficeStoreEnabled
+$AppAndServicesTrialEnabled = $AppsAndServicesStatus.isAppAndServicesTrialEnabled
+
+Write-Host "`nisOfficeStoreEnabled: $OfficeStoreEnabled"
+Write-Host "`nisAppAndServicesTrialEnabled: $AppAndServicesTrialEnabled"
+
+if ($OfficeStoreEnabled -isnot [bool] -or $AppAndServicesTrialEnabled -isnot [bool]) {
+    Write-Host "`n** ERROR : Unable to retrieve User owned apps and services settings. **"
     return
-} if ($AppsAndServicesStatus.isOfficeStoreEnabled -eq $true) {
-    $AuditState = "FAIL"
-} else {
-    Write-Host "** PASS **"
 }
 
-Write-Host "isAppAndServicesTrialEnabled: $($AppsAndServicesStatus.isAppAndServicesTrialEnabled)"
-if ($AppsAndServicesStatus.isAppAndServicesTrialEnabled -eq $null) {
-    Write-Host "** ERROR : Unable to retrieve User owned apps and services settings. **"
-    return
-} elseif ($AppsAndServicesStatus.isAppAndServicesTrialEnabled -eq $true) {
-    $AuditState = "FAIL"
+if ($OfficeStoreEnabled -or $AppAndServicesTrialEnabled) {
+    Write-Host "`n** FAIL : Office Store or app and service trials are enabled. **"
 } else {
-    Write-Host "** PASS **"
+    Write-Host "`n** PASS : Office Store and app and service trials are disabled. **"
 }
-
-
