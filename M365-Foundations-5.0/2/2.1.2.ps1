@@ -18,7 +18,7 @@ $RequiredExtensions = [System.Collections.Generic.HashSet[string]]::new(
 
 $ConfiguredFileTypes = @()
 
-Write-Host "Get-MalwareFilterPolicy | Where-Object { `$_.Name -eq `"Default`" }"
+Write-Host "`nGet-MalwareFilterPolicy | Where-Object { `$_.Name -eq `"Default`" }"
 $DefaultPolicy = Get-MalwareFilterPolicy | Where-Object { $_.Name -eq "Default" }
 
 foreach ($Extension in $DefaultPolicy.FileTypes) {
@@ -28,19 +28,20 @@ foreach ($Extension in $DefaultPolicy.FileTypes) {
 
 
 if (-not $DefaultPolicy) {
-    Write-Host "** FAIL : Default Malware Filter Policy not found. **"
+    Write-Host "`n** FAIL : Default Malware Filter Policy not found. **"
     return
 }
 
+Write-Host "`nEnableFileFilter: $($DefaultPolicy.EnableFileFilter)"
 if (-not $DefaultPolicy.EnableFileFilter) {
-    Write-Host "** FAIL : EnableFileFilter is disabled. **"
+    Write-Host "`n** FAIL : EnableFileFilter is disabled. **"
     return
 }
 
 if ($RequiredExtensions.Count -gt 0) {
     $MissingExtensions = ($RequiredExtensions | Sort-Object ) -join ', '
-    Write-Host "** INFO : Missing Extensions ** `n $MissingExtensions"
-    Write-Host "This is not an issue for Foundations 5.0 Compliance"
+    Write-Host "`n** FAIL : Missing Extensions ** `n $MissingExtensions"
+    return
 }
 
-Write-Host "** PASS : Common Attachment Filter is Enabled. **"
+Write-Host "`n** PASS : All required Default extensions are configured. **"

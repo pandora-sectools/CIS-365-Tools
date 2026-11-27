@@ -9,10 +9,10 @@ $DeviceRegistrationPolicy = Invoke-MgGraphRequest `
     -Uri "https://graph.microsoft.com/beta/policies/deviceRegistrationPolicy"
 
 $AzureADJoin = $DeviceRegistrationPolicy.azureADJoin
-Write-Host "enableGlobalAdmins: $($azureADJoin.localAdmins.enableGlobalAdmins)"
+Write-Host "`nenableGlobalAdmins: $($azureADJoin.localAdmins.enableGlobalAdmins)"
 
 if ($azureADJoin.localAdmins.enableGlobalAdmins) {
-    Write-Host "** FAIL **"
+    Write-Host "`n** FAIL **"
 } else {
-    Write-Host "** PASS **"
+    Write-Host "`n** PASS **"
 }

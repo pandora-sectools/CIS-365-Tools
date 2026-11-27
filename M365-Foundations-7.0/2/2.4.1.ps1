@@ -10,21 +10,23 @@ $EmailTenantSettings = Get-EmailTenantSettings
 $EmailTenantSettings | Format-List EnablePriorityAccountProtection
 
 if (-not $EmailTenantSettings.EnablePriorityAccountProtection) {
-    Write-Host "** FAIL - Priority Account Protection is disabled.**"
+    Write-Host "`n** FAIL - Priority Account Protection is disabled.**"
     return
 }
 
 $PAReport = [System.Collections.Generic.List[Object]]::new()
-$ProtectionAlerts = Get-ProtectionAlert | Where-Object { $_.RecipientTags -Match 'Priority account' }
+$ProtectionAlerts = Get-ProtectionAlert | Where-Object {$_.RecipientTags -Match 'Priority account'}
 
 if (@($ProtectionAlerts).Count -lt 1) {
-    Write-Host "** FAIL - No Protections Alerts exist.**"
+    Write-Host "`n** FAIL - No Protections Alerts exist.**"
     return
 }
 
 
 foreach ($Alert in $ProtectionAlerts) {
     
+    Write-Host "." -NoNewline
+
     $Obj = [pscustomobject][ordered]@{
         Name                          = $Alert.Name
         Severity                      = $Alert.Severity
@@ -51,10 +53,10 @@ foreach ($Alert in $ProtectionAlerts) {
 $PassingPhish = $PAReport | Where-Object {$_.AuditState -eq "PASS" -and $_.ThreatType -eq "Phish"}
 $PassingMalware = $PAReport | Where-Object {$_.AuditState -eq "PASS" -and $_.ThreatType -eq "Malware"}
 if (@($PassingPhish).Count -gt 0 -and @($PassingMalware).Count -gt 0) {
-    Write-Host "** PASS : Found compliant Priority Account Protection alerts for Phish and Malware. **"
+    Write-Host "`n** PASS : Found compliant Priority Account Protection alerts for Phish and Malware. **"
     $PassingPhish | Format-List
     $PassingMalware | Format-List
 } else {
-    Write-Host "** FAIL : Missing compliant Priority Account Protection alert for Phish and/or Malware. **"
+    Write-Host "`n** FAIL : Missing compliant Priority Account Protection alert for Phish and/or Malware. **"
     $PAReport | Format-List
 }

@@ -9,10 +9,10 @@ $DeviceRegistrationPolicy = Invoke-MgGraphRequest `
     -Uri "https://graph.microsoft.com/v1.0/policies/deviceRegistrationPolicy"
 
 $AzureADJoin = $DeviceRegistrationPolicy.localAdminPassword
-Write-Host "LocalAdminPassword Enabled: $($AzureADJoin.isEnabled)"
+Write-Host "`nLocalAdminPassword Enabled: $($AzureADJoin.isEnabled)"
 
 if ($AzureADJoin.isEnabled -eq $true) {
-    Write-Host "** PASS **"
+    Write-Host "`n** PASS **"
 } else {
-    Write-Host "** FAIL **"
+    Write-Host "`n** FAIL **"
 }

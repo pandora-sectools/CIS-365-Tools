@@ -8,10 +8,10 @@ $DeviceRegistrationPolicy = Invoke-MgGraphRequest `
     -Method GET `
     -Uri "https://graph.microsoft.com/v1.0/policies/deviceRegistrationPolicy"
 
-Write-Host "User Device Quota: $($DeviceRegistrationPolicy.userDeviceQuota)"
+Write-Host "`nUser Device Quota: $($DeviceRegistrationPolicy.userDeviceQuota)"
 
 if ($DeviceRegistrationPolicy.userDeviceQuota -le 10) {
-    Write-Host "** PASS **"
+    Write-Host "`n** PASS **"
 } else {
-    Write-Host "** FAIL **"
+    Write-Host "`n** FAIL **"
 }

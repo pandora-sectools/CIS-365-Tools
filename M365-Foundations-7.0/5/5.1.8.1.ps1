@@ -10,8 +10,8 @@ try {
     $OnPremSync = (Invoke-MgGraphRequest -Method GET -Uri $URI -ErrorAction Stop).value
 }
 catch {
-    Write-Host "** FAIL : Unable to query on-premises synchronization configuration. **"
-    Write-Host $_.Exception.Message
+    Write-Host "`n** FAIL : Unable to query on-premises synchronization configuration. **"
+    Write-Host "`n$($_.Exception.Message)"
     return
 }
 
